@@ -74,7 +74,7 @@ export default function RevisionDetailPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gradient-to-b from-slate-900 to-slate-800 text-white flex items-center justify-center">
+      <div className="min-h-screen bg-background text-foreground flex items-center justify-center">
         <p>Loading...</p>
       </div>
     );
@@ -82,7 +82,7 @@ export default function RevisionDetailPage() {
 
   if (!schedule) {
     return (
-      <div className="min-h-screen bg-gradient-to-b from-slate-900 to-slate-800 text-white flex items-center justify-center">
+      <div className="min-h-screen bg-background text-foreground flex items-center justify-center">
         <p>Schedule not found</p>
       </div>
     );
@@ -93,13 +93,13 @@ export default function RevisionDetailPage() {
   const progressPercent = (masteredCount / schedule.totalCards) * 100;
 
   return (
-    <main className="min-h-screen bg-gradient-to-b from-slate-900 to-slate-800 text-white">
+    <main className="min-h-screen bg-background text-foreground">
       {/* Navigation */}
-      <nav className="border-b border-slate-700 bg-slate-900/50 backdrop-blur-sm">
+      <nav className="border-b border-border bg-background/50 backdrop-blur-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-          <Link href="/dashboard" className="flex items-center gap-2 text-slate-300 hover:text-white w-fit">
+          <Link href="/dashboard" className="flex items-center gap-2 text-muted-foreground hover:text-foreground w-fit">
             <ArrowLeft className="w-5 h-5" />
-            Back
+            Back to Dashboard
           </Link>
         </div>
       </nav>
@@ -113,22 +113,22 @@ export default function RevisionDetailPage() {
           {/* Progress */}
           <div className="mb-8">
             <div className="flex justify-between text-sm mb-2">
-              <span className="text-slate-300">Mastered</span>
+              <span className="text-muted-foreground">Mastered</span>
               <span className="font-semibold">{masteredCount} / {schedule.totalCards}</span>
             </div>
-            <div className="bg-slate-700 rounded-full h-3 overflow-hidden">
+            <div className="bg-muted rounded-full h-3 overflow-hidden border border-border">
               <div className="bg-green-500 h-full transition-all" style={{ width: `${progressPercent}%` }}></div>
             </div>
           </div>
 
           {/* Stats */}
           <div className="grid md:grid-cols-2 gap-4">
-            <div className="bg-slate-800/50 rounded-lg p-4 border border-slate-700">
-              <p className="text-slate-400 text-sm mb-1">Cards Due for Review</p>
+            <div className="bg-card rounded-lg p-4 border border-border">
+              <p className="text-muted-foreground text-sm mb-1">Cards Due for Review</p>
               <p className="text-2xl font-bold">{dueCardsCount}</p>
             </div>
-            <div className="bg-slate-800/50 rounded-lg p-4 border border-slate-700">
-              <p className="text-slate-400 text-sm mb-1">Total Cards</p>
+            <div className="bg-card rounded-lg p-4 border border-border">
+              <p className="text-muted-foreground text-sm mb-1">Total Cards</p>
               <p className="text-2xl font-bold">{schedule.totalCards}</p>
             </div>
           </div>
@@ -139,7 +139,7 @@ export default function RevisionDetailPage() {
           <div>
             <div className="flex justify-between items-center mb-6">
               <h2 className="text-2xl font-bold">Study Cards</h2>
-              <span className="text-sm text-slate-400">
+              <span className="text-sm text-muted-foreground">
                 Card {currentCardIndex + 1} of {dueCards.cards.length}
               </span>
             </div>
@@ -148,16 +148,18 @@ export default function RevisionDetailPage() {
             <div className="mb-8">
               <button
                 onClick={() => setIsFlipped(!isFlipped)}
-                className="w-full bg-gradient-to-br from-blue-600 to-purple-600 rounded-2xl p-12 min-h-96 flex flex-col items-center justify-center text-center cursor-pointer hover:shadow-lg transition"
+                className={`w-full bg-gradient-to-br rounded-2xl p-12 min-h-96 flex flex-col items-center justify-center text-center cursor-pointer hover:shadow-lg transition border border-border shadow-md ${
+                  !isFlipped ? 'from-blue-600 to-indigo-600' : 'from-emerald-600 to-teal-600'
+                }`}
               >
                 <div className="mb-4">
                   {!isFlipped ? (
-                    <p className="text-sm text-blue-200 mb-4">Question</p>
+                    <p className="text-sm text-blue-100 mb-4 font-medium uppercase tracking-wider">Question</p>
                   ) : (
-                    <p className="text-sm text-purple-200 mb-4">Answer</p>
+                    <p className="text-sm text-emerald-100 mb-4 font-medium uppercase tracking-wider">Answer</p>
                   )}
                 </div>
-                <p className="text-2xl font-semibold text-white mb-6">
+                <p className="text-3xl font-semibold text-white mb-6 leading-relaxed">
                   {isFlipped ? dueCards.cards[currentCardIndex]?.answer : dueCards.cards[currentCardIndex]?.question}
                 </p>
                 <p className="text-sm text-white/70">Click to flip</p>
@@ -167,35 +169,35 @@ export default function RevisionDetailPage() {
             {/* Quality Rating */}
             {isFlipped && (
               <div className="mb-8">
-                <p className="text-center text-slate-300 mb-6">How well did you remember?</p>
+                <p className="text-center text-muted-foreground mb-6 font-medium">How well did you remember?</p>
                 <div className="grid grid-cols-5 gap-3">
                   <button
                     onClick={() => handleReview(1)}
-                    className="bg-red-600 hover:bg-red-700 rounded-lg py-3 font-semibold transition"
+                    className="bg-red-600 hover:bg-red-700 text-white rounded-lg py-3 font-semibold transition shadow-sm"
                   >
                     Again
                   </button>
                   <button
                     onClick={() => handleReview(2)}
-                    className="bg-orange-600 hover:bg-orange-700 rounded-lg py-3 font-semibold transition"
+                    className="bg-orange-600 hover:bg-orange-700 text-white rounded-lg py-3 font-semibold transition shadow-sm"
                   >
                     Hard
                   </button>
                   <button
                     onClick={() => handleReview(3)}
-                    className="bg-yellow-600 hover:bg-yellow-700 rounded-lg py-3 font-semibold transition"
+                    className="bg-yellow-600 hover:bg-yellow-700 text-white rounded-lg py-3 font-semibold transition shadow-sm"
                   >
                     Good
                   </button>
                   <button
                     onClick={() => handleReview(4)}
-                    className="bg-blue-600 hover:bg-blue-700 rounded-lg py-3 font-semibold transition"
+                    className="bg-blue-600 hover:bg-blue-700 text-white rounded-lg py-3 font-semibold transition shadow-sm"
                   >
                     Easy
                   </button>
                   <button
                     onClick={() => handleReview(5)}
-                    className="bg-green-600 hover:bg-green-700 rounded-lg py-3 font-semibold transition"
+                    className="bg-green-600 hover:bg-green-700 text-white rounded-lg py-3 font-semibold transition shadow-sm"
                   >
                     Perfect
                   </button>
@@ -204,9 +206,9 @@ export default function RevisionDetailPage() {
             )}
           </div>
         ) : (
-          <div className="bg-slate-800/50 rounded-xl p-12 text-center border border-slate-700">
-            <p className="text-slate-400 mb-4">No cards due for review today!</p>
-            <p className="text-slate-500">Come back tomorrow for more practice</p>
+          <div className="bg-card rounded-xl p-12 text-center border border-border">
+            <p className="text-muted-foreground mb-4">No cards due for review today!</p>
+            <p className="text-muted-foreground/70">Come back tomorrow for more practice</p>
           </div>
         )}
       </div>

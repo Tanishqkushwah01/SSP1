@@ -30,8 +30,8 @@ export default function LoginPage() {
   };
 
   return (
-    <main className="min-h-screen bg-gradient-to-b from-slate-900 to-slate-800 text-white flex items-center justify-center px-4">
-      <Link href="/" className="absolute top-6 left-6 flex items-center gap-2 text-slate-300 hover:text-white">
+    <main className="min-h-screen bg-background text-foreground flex items-center justify-center px-4">
+      <Link href="/" className="absolute top-6 left-6 flex items-center gap-2 text-muted-foreground hover:text-foreground">
         <ArrowLeft className="w-5 h-5" />
         Back
       </Link>
@@ -43,12 +43,12 @@ export default function LoginPage() {
             <span className="text-2xl font-bold">Sleek</span>
           </div>
           <h1 className="text-3xl font-bold mb-2">Welcome Back</h1>
-          <p className="text-slate-400">Login to your study dashboard</p>
+          <p className="text-muted-foreground">Login to your study dashboard</p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           {error && (
-            <div className="bg-red-500/10 border border-red-500 text-red-200 px-4 py-3 rounded-lg text-sm">
+            <div className="bg-red-500/10 border border-red-500 text-red-700 px-4 py-3 rounded-lg text-sm">
               {error}
             </div>
           )}
@@ -60,7 +60,7 @@ export default function LoginPage() {
               placeholder="your@email.com"
               value={formData.email}
               onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-              className="bg-slate-700 border-slate-600 text-white"
+              className="bg-input border-border text-foreground"
               required
             />
           </div>
@@ -72,7 +72,7 @@ export default function LoginPage() {
               placeholder="Your password"
               value={formData.password}
               onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-              className="bg-slate-700 border-slate-600 text-white"
+              className="bg-input border-border text-foreground"
               required
             />
           </div>
@@ -82,7 +82,7 @@ export default function LoginPage() {
           </Button>
         </form>
 
-        <p className="text-center text-slate-400 mt-6">
+        <p className="text-center text-muted-foreground mt-6">
           Don&apos;t have an account?{' '}
           <Link href="/signup" className="text-blue-400 hover:text-blue-300">
             Sign up here

@@ -64,8 +64,7 @@ export default function ChatPage() {
       const updated = await chatAPI.sendMessage(activeConversation.conversationId, 'user', messageInput);
       setActiveConversation(updated);
       setMessageInput('');
-      
-      // Update conversations list
+
       const updatedConversations = conversations.map((c) =>
         c.conversationId === updated.conversationId ? updated : c
       );
@@ -77,18 +76,18 @@ export default function ChatPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gradient-to-b from-slate-900 to-slate-800 text-white flex items-center justify-center">
+      <div className="min-h-screen bg-background text-foreground flex items-center justify-center">
         <p>Loading...</p>
       </div>
     );
   }
 
   return (
-    <main className="min-h-screen bg-gradient-to-b from-slate-900 to-slate-800 text-white flex flex-col">
+    <main className="min-h-screen bg-background text-foreground flex flex-col">
       {/* Navigation */}
-      <nav className="border-b border-slate-700 bg-slate-900/50 backdrop-blur-sm">
+      <nav className="border-b border-border bg-background/50 backdrop-blur-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 w-full">
-          <Link href="/dashboard" className="flex items-center gap-2 text-slate-300 hover:text-white w-fit">
+          <Link href="/dashboard" className="flex items-center gap-2 text-muted-foreground hover:text-foreground w-fit">
             <ArrowLeft className="w-5 h-5" />
             Back to Dashboard
           </Link>
@@ -98,8 +97,8 @@ export default function ChatPage() {
       {/* Main Content */}
       <div className="flex-1 flex overflow-hidden">
         {/* Sidebar */}
-        <div className="w-64 border-r border-slate-700 bg-slate-900/50 flex flex-col">
-          <div className="p-4 border-b border-slate-700">
+        <div className="w-64 border-r border-border bg-card flex flex-col">
+          <div className="p-4 border-b border-border">
             <Button
               onClick={handleCreateConversation}
               className="w-full bg-blue-600 hover:bg-blue-700"
@@ -116,12 +115,12 @@ export default function ChatPage() {
                 onClick={() => setActiveConversation(conv)}
                 className={`w-full text-left p-3 rounded-lg transition ${
                   activeConversation?._id === conv._id
-                    ? 'bg-blue-600'
-                    : 'hover:bg-slate-700'
+                    ? 'bg-blue-600 text-white'
+                    : 'hover:bg-muted text-foreground'
                 }`}
               >
                 <p className="font-medium truncate">{conv.title}</p>
-                <p className="text-xs text-slate-400 truncate">{conv.messages.length} messages</p>
+                <p className={`text-xs truncate ${activeConversation?._id === conv._id ? 'text-blue-100' : 'text-muted-foreground'}`}>{conv.messages.length} messages</p>
               </button>
             ))}
           </div>
@@ -136,8 +135,8 @@ export default function ChatPage() {
                 {activeConversation.messages.length === 0 ? (
                   <div className="h-full flex items-center justify-center text-center">
                     <div>
-                      <MessageCircle className="w-12 h-12 text-slate-600 mx-auto mb-4" />
-                      <p className="text-slate-400">Start a conversation with the AI tutor</p>
+                      <MessageCircle className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
+                      <p className="text-muted-foreground">Start a conversation with the AI tutor</p>
                     </div>
                   </div>
                 ) : (
@@ -149,8 +148,8 @@ export default function ChatPage() {
                       <div
                         className={`max-w-xs lg:max-w-md px-4 py-3 rounded-lg ${
                           message.sender === 'user'
-                            ? 'bg-blue-600'
-                            : 'bg-slate-700'
+                            ? 'bg-blue-600 text-white'
+                            : 'bg-muted text-foreground'
                         }`}
                       >
                         <p className="text-sm">{message.content}</p>
@@ -164,14 +163,14 @@ export default function ChatPage() {
               </div>
 
               {/* Input */}
-              <form onSubmit={handleSendMessage} className="border-t border-slate-700 p-6">
+              <form onSubmit={handleSendMessage} className="border-t border-border p-6">
                 <div className="flex gap-3">
                   <input
                     type="text"
                     placeholder="Ask me anything..."
                     value={messageInput}
                     onChange={(e) => setMessageInput(e.target.value)}
-                    className="flex-1 bg-slate-700 border border-slate-600 text-white rounded-lg px-4 py-2 focus:outline-none focus:border-blue-500"
+                    className="flex-1 bg-input border border-border text-foreground rounded-lg px-4 py-2 focus:outline-none focus:border-blue-500 placeholder:text-muted-foreground"
                   />
                   <Button type="submit" className="bg-blue-600 hover:bg-blue-700 px-6">
                     <Send className="w-5 h-5" />
@@ -182,8 +181,8 @@ export default function ChatPage() {
           ) : (
             <div className="flex-1 flex items-center justify-center text-center">
               <div>
-                <MessageCircle className="w-12 h-12 text-slate-600 mx-auto mb-4" />
-                <p className="text-slate-400">Create a new conversation to get started</p>
+                <MessageCircle className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
+                <p className="text-muted-foreground">Create a new conversation to get started</p>
                 <Button onClick={handleCreateConversation} className="bg-blue-600 hover:bg-blue-700 mt-4">
                   <Plus className="w-5 h-5 mr-2" />
                   New Chat

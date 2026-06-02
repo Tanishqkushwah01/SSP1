@@ -1,5 +1,6 @@
 import express from 'express';
 import StudyPlan from '../models/StudyPlan.js';
+import Course from '../models/Course.js';
 import { authMiddleware } from '../middleware/auth.js';
 import { generateStudySession } from '../utils/algorithms.js';
 import { v4 as uuidv4 } from 'uuid';
@@ -15,8 +16,18 @@ router.post('/', authMiddleware, async (req, res) => {
       return res.status(400).json({ error: 'Missing required fields' });
     }
 
-    // Generate sessions for the study plan
-    const sessions = generateStudySession(title, dailyHours || 2, 20);
+    const course = await Course.findById(courseId);
+    if (!course) {
+      return res.status(404).json({ error: 'Course not found' });
+    }
+
+    // Extract actual topics from the course
+    const topics = course.topics && course.topics.length > 0 
+      ? course.topics.map((t) => t.name) 
+      : [course.name];
+
+    // Generate sessions for the study plan distributing real topics
+    const sessions = generateStudySession(topics, dailyHours || 2, course.totalEstimatedHours || 20);
 
     const studyPlan = new StudyPlan({
       courseId,

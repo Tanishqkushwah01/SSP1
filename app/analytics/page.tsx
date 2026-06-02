@@ -56,18 +56,18 @@ export default function AnalyticsPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gradient-to-b from-slate-900 to-slate-800 text-white flex items-center justify-center">
+      <div className="min-h-screen bg-background text-foreground flex items-center justify-center">
         <p>Loading...</p>
       </div>
     );
   }
 
   return (
-    <main className="min-h-screen bg-gradient-to-b from-slate-900 to-slate-800 text-white">
+    <main className="min-h-screen bg-background text-foreground">
       {/* Navigation */}
-      <nav className="border-b border-slate-700 bg-slate-900/50 backdrop-blur-sm">
+      <nav className="border-b border-border bg-background/50 backdrop-blur-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-          <Link href="/dashboard" className="flex items-center gap-2 text-slate-300 hover:text-white w-fit">
+          <Link href="/dashboard" className="flex items-center gap-2 text-muted-foreground hover:text-foreground w-fit">
             <ArrowLeft className="w-5 h-5" />
             Back to Dashboard
           </Link>
@@ -84,7 +84,7 @@ export default function AnalyticsPage() {
           <select
             value={selectedCourse || ''}
             onChange={(e) => setSelectedCourse(e.target.value)}
-            className="w-full md:w-64 bg-slate-700 border border-slate-600 text-white rounded-lg p-3 focus:outline-none focus:border-blue-500"
+            className="w-full md:w-64 bg-input border border-border text-foreground rounded-lg p-3 focus:outline-none focus:border-blue-500"
           >
             {courses.map((course) => (
               <option key={course._id} value={course._id}>
@@ -98,40 +98,40 @@ export default function AnalyticsPage() {
           <>
             {/* Key Metrics */}
             <div className="grid md:grid-cols-4 gap-6 mb-12">
-              <div className="bg-slate-800/50 rounded-xl p-6 border border-slate-700">
+              <div className="bg-card rounded-xl p-6 border border-border">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-slate-400 text-sm">Total Study Hours</p>
+                    <p className="text-muted-foreground text-sm">Total Study Hours</p>
                     <p className="text-3xl font-bold">{analytics.totalStudyHours}</p>
                   </div>
                   <BookOpen className="w-10 h-10 text-blue-500" />
                 </div>
               </div>
 
-              <div className="bg-slate-800/50 rounded-xl p-6 border border-slate-700">
+              <div className="bg-card rounded-xl p-6 border border-border">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-slate-400 text-sm">Current Streak</p>
+                    <p className="text-muted-foreground text-sm">Current Streak</p>
                     <p className="text-3xl font-bold">{analytics.currentStreak}</p>
                   </div>
                   <Flame className="w-10 h-10 text-orange-500" />
                 </div>
               </div>
 
-              <div className="bg-slate-800/50 rounded-xl p-6 border border-slate-700">
+              <div className="bg-card rounded-xl p-6 border border-border">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-slate-400 text-sm">Longest Streak</p>
+                    <p className="text-muted-foreground text-sm">Longest Streak</p>
                     <p className="text-3xl font-bold">{analytics.longestStreak}</p>
                   </div>
                   <TrendingUp className="w-10 h-10 text-green-500" />
                 </div>
               </div>
 
-              <div className="bg-slate-800/50 rounded-xl p-6 border border-slate-700">
+              <div className="bg-card rounded-xl p-6 border border-border">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-slate-400 text-sm">Avg Accuracy</p>
+                    <p className="text-muted-foreground text-sm">Avg Accuracy</p>
                     <p className="text-3xl font-bold">{analytics.averageAccuracy}%</p>
                   </div>
                   <Target className="w-10 h-10 text-purple-500" />
@@ -141,31 +141,31 @@ export default function AnalyticsPage() {
 
             {/* Study Sessions */}
             <div className="grid md:grid-cols-2 gap-8">
-              <div className="bg-slate-800/50 rounded-xl p-6 border border-slate-700">
+              <div className="bg-card rounded-xl p-6 border border-border">
                 <h2 className="text-xl font-bold mb-6">Summary</h2>
                 <div className="space-y-4">
                   <div className="flex justify-between">
-                    <span className="text-slate-300">Total Sessions</span>
+                    <span className="text-foreground">Total Sessions</span>
                     <span className="font-bold">{analytics.totalSessions}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-slate-300">Total Reviews</span>
+                    <span className="text-foreground">Total Reviews</span>
                     <span className="font-bold">{analytics.totalReviews}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-slate-300">Avg Daily Study</span>
+                    <span className="text-foreground">Avg Daily Study</span>
                     <span className="font-bold">{(analytics.totalStudyHours / Math.max(1, analytics.totalSessions)).toFixed(1)}h</span>
                   </div>
                 </div>
               </div>
 
-              <div className="bg-slate-800/50 rounded-xl p-6 border border-slate-700">
+              <div className="bg-card rounded-xl p-6 border border-border">
                 <h2 className="text-xl font-bold mb-6">Recent Activity</h2>
                 <div className="space-y-3 max-h-64 overflow-y-auto">
                   {analytics.dailyStats.slice(-7).reverse().map((stat, index) => (
                     <div key={index} className="text-sm">
                       <div className="flex justify-between">
-                        <span className="text-slate-300">{new Date(stat.date).toLocaleDateString()}</span>
+                        <span className="text-foreground">{new Date(stat.date).toLocaleDateString()}</span>
                         <span className="font-bold">{stat.studyHours}h - {stat.accuracy.toFixed(0)}%</span>
                       </div>
                     </div>
@@ -175,8 +175,8 @@ export default function AnalyticsPage() {
             </div>
           </>
         ) : (
-          <div className="bg-slate-800/50 rounded-xl p-12 text-center border border-slate-700">
-            <p className="text-slate-400">No analytics data yet. Start studying to track your progress!</p>
+          <div className="bg-card rounded-xl p-12 text-center border border-border">
+            <p className="text-muted-foreground">No analytics data yet. Start studying to track your progress!</p>
           </div>
         )}
       </div>

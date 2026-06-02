@@ -68,11 +68,11 @@ export const authAPI = {
     return handleResponse(response);
   },
 
-  updatePreferences: async (preferences: any) => {
+  updatePreferences: async (data: any) => {
     const response = await fetch(`${API_URL}/auth/me`, {
       method: 'PATCH',
       headers: getHeaders(),
-      body: JSON.stringify({ preferences }),
+      body: JSON.stringify(data),
     });
     return handleResponse(response);
   },

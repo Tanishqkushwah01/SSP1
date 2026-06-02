@@ -11,6 +11,7 @@ import analyticsRoutes from './routes/analytics.js';
 import chatRoutes from './routes/chat.js';
 
 dotenv.config();
+// dotenv.config({ path: "./server/.env" });
 
 const app = express();
 const PORT = process.env.PORT || 5000;

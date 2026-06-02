@@ -110,13 +110,29 @@ router.post('/:courseId/daily-session', authMiddleware, async (req, res) => {
 // Get progress summary
 router.get('/:courseId/summary', authMiddleware, async (req, res) => {
   try {
-    const metrics = await PerformanceMetrics.findOne({
+    let metrics = await PerformanceMetrics.findOne({
       userId: req.userId,
       courseId: req.params.courseId,
     });
 
+    // Auto-create blank metrics if none exist yet (new course)
     if (!metrics) {
-      return res.status(404).json({ error: 'Metrics not found' });
+      metrics = new PerformanceMetrics({
+        userId: req.userId,
+        courseId: req.params.courseId,
+        dailyStats: [],
+        weeklyStats: [],
+        monthlyStats: [],
+        overallStats: {
+          totalStudyHours: 0,
+          currentStreak: 0,
+          longestStreak: 0,
+          averageAccuracy: 0,
+          topicsCompleted: 0,
+          totalReviews: 0,
+        },
+      });
+      await metrics.save();
     }
 
     const totalDays = metrics.dailyStats.length;
@@ -142,6 +158,7 @@ router.get('/:courseId/summary', authMiddleware, async (req, res) => {
     res.status(500).json({ error: 'Failed to get summary' });
   }
 });
+
 
 // Get insights and recommendations
 router.get('/:courseId/insights', authMiddleware, async (req, res) => {

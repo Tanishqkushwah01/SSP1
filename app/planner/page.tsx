@@ -62,11 +62,11 @@ export default function PlannerPage() {
   };
 
   return (
-    <main className="min-h-screen bg-gradient-to-b from-slate-900 to-slate-800 text-white">
+    <main className="min-h-screen bg-background text-foreground">
       {/* Navigation */}
-      <nav className="border-b border-slate-700 bg-slate-900/50 backdrop-blur-sm">
+      <nav className="border-b border-border bg-background/50 backdrop-blur-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-          <Link href={courseId ? `/course/${courseId}` : '/dashboard'} className="flex items-center gap-2 text-slate-300 hover:text-white w-fit">
+          <Link href={courseId ? `/course/${courseId}` : '/dashboard'} className="flex items-center gap-2 text-muted-foreground hover:text-foreground w-fit">
             <ArrowLeft className="w-5 h-5" />
             Back
           </Link>
@@ -76,11 +76,11 @@ export default function PlannerPage() {
       {/* Content */}
       <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <h1 className="text-4xl font-bold mb-2">Create Study Plan</h1>
-        <p className="text-slate-300 mb-8">{course ? `For: ${course.name}` : 'Create a personalized study plan'}</p>
+        <p className="text-muted-foreground mb-8">{course ? `For: ${course.name}` : 'Create a personalized study plan'}</p>
 
         <form onSubmit={handleSubmit} className="space-y-6">
           {error && (
-            <div className="bg-red-500/10 border border-red-500 text-red-200 px-4 py-3 rounded-lg text-sm">
+            <div className="bg-destructive/10 border border-destructive text-destructive px-4 py-3 rounded-lg text-sm">
               {error}
             </div>
           )}
@@ -92,7 +92,7 @@ export default function PlannerPage() {
               placeholder="e.g., Week 1 Study Plan"
               value={formData.title}
               onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-              className="bg-slate-700 border-slate-600 text-white"
+              className="bg-input border-border text-foreground"
               required
             />
           </div>
@@ -103,7 +103,7 @@ export default function PlannerPage() {
               placeholder="Add notes about this study plan..."
               value={formData.description}
               onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-              className="w-full bg-slate-700 border border-slate-600 text-white rounded-lg p-3 min-h-24 focus:outline-none focus:border-blue-500"
+              className="w-full bg-input border border-border text-foreground rounded-lg p-3 min-h-24 focus:outline-none focus:border-ring"
             />
           </div>
 
@@ -117,7 +117,7 @@ export default function PlannerPage() {
                 step="0.5"
                 value={formData.dailyHours}
                 onChange={(e) => setFormData({ ...formData, dailyHours: parseFloat(e.target.value) })}
-                className="bg-slate-700 border-slate-600 text-white"
+                className="bg-input border-border text-foreground"
               />
             </div>
 
@@ -126,7 +126,7 @@ export default function PlannerPage() {
               <select
                 value={formData.learningStyle}
                 onChange={(e) => setFormData({ ...formData, learningStyle: e.target.value })}
-                className="w-full bg-slate-700 border border-slate-600 text-white rounded-lg p-2 focus:outline-none focus:border-blue-500"
+                className="w-full bg-input border border-border text-foreground rounded-lg p-2 focus:outline-none focus:border-ring"
               >
                 <option value="visual">Visual</option>
                 <option value="auditory">Auditory</option>
@@ -137,14 +137,14 @@ export default function PlannerPage() {
             </div>
           </div>
 
-          <div className="bg-slate-800/50 rounded-lg p-6 border border-slate-700">
+          <div className="bg-card rounded-lg p-6 border border-border">
             <h3 className="font-semibold mb-3">Smart Scheduling</h3>
-            <p className="text-slate-400 text-sm">
+            <p className="text-muted-foreground text-sm">
               Our intelligent algorithm will create personalized study sessions based on your daily availability and learning style. Sessions will be optimized for better retention.
             </p>
           </div>
 
-          <Button type="submit" className="w-full bg-blue-600 hover:bg-blue-700" disabled={loading}>
+          <Button type="submit" className="w-full bg-blue-600 hover:bg-blue-700 text-white" disabled={loading}>
             {loading ? 'Creating Plan...' : 'Create Study Plan'}
           </Button>
         </form>

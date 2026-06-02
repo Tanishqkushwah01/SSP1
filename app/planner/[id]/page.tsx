@@ -52,7 +52,7 @@ export default function PlannerDetailPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gradient-to-b from-slate-900 to-slate-800 text-white flex items-center justify-center">
+      <div className="min-h-screen bg-background text-foreground flex items-center justify-center">
         <p>Loading...</p>
       </div>
     );
@@ -60,7 +60,7 @@ export default function PlannerDetailPage() {
 
   if (!plan) {
     return (
-      <div className="min-h-screen bg-gradient-to-b from-slate-900 to-slate-800 text-white flex items-center justify-center">
+      <div className="min-h-screen bg-background text-foreground flex items-center justify-center">
         <p>Plan not found</p>
       </div>
     );
@@ -69,11 +69,11 @@ export default function PlannerDetailPage() {
   const progress = (plan.completedSessions / plan.totalSessions) * 100;
 
   return (
-    <main className="min-h-screen bg-gradient-to-b from-slate-900 to-slate-800 text-white">
+    <main className="min-h-screen bg-background text-foreground">
       {/* Navigation */}
-      <nav className="border-b border-slate-700 bg-slate-900/50 backdrop-blur-sm">
+      <nav className="border-b border-border bg-background/50 backdrop-blur-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-          <Link href="/dashboard" className="flex items-center gap-2 text-slate-300 hover:text-white w-fit">
+          <Link href="/dashboard" className="flex items-center gap-2 text-muted-foreground hover:text-foreground w-fit">
             <ArrowLeft className="w-5 h-5" />
             Back to Dashboard
           </Link>
@@ -85,15 +85,15 @@ export default function PlannerDetailPage() {
         {/* Header */}
         <div className="mb-12">
           <h1 className="text-4xl font-bold mb-2">{plan.title}</h1>
-          <p className="text-slate-300 mb-6">{plan.description}</p>
+          <p className="text-muted-foreground mb-6">{plan.description}</p>
 
           {/* Progress */}
           <div className="mb-8">
             <div className="flex justify-between text-sm mb-2">
-              <span className="text-slate-300">Progress</span>
+              <span className="text-muted-foreground">Progress</span>
               <span className="font-semibold">{plan.completedSessions} / {plan.totalSessions} sessions</span>
             </div>
-            <div className="bg-slate-700 rounded-full h-3 overflow-hidden">
+            <div className="bg-muted rounded-full h-3 overflow-hidden border border-border">
               <div
                 className="bg-blue-500 h-full transition-all"
                 style={{ width: `${progress}%` }}
@@ -103,16 +103,16 @@ export default function PlannerDetailPage() {
 
           {/* Stats */}
           <div className="grid md:grid-cols-3 gap-4">
-            <div className="bg-slate-800/50 rounded-lg p-4 border border-slate-700">
-              <p className="text-slate-400 text-sm mb-1">Daily Hours</p>
+            <div className="bg-card rounded-lg p-4 border border-border">
+              <p className="text-muted-foreground text-sm mb-1">Daily Hours</p>
               <p className="text-xl font-bold">{plan.dailyHours}h</p>
             </div>
-            <div className="bg-slate-800/50 rounded-lg p-4 border border-slate-700">
-              <p className="text-slate-400 text-sm mb-1">Learning Style</p>
+            <div className="bg-card rounded-lg p-4 border border-border">
+              <p className="text-muted-foreground text-sm mb-1">Learning Style</p>
               <p className="text-xl font-bold capitalize">{plan.learningStyle}</p>
             </div>
-            <div className="bg-slate-800/50 rounded-lg p-4 border border-slate-700">
-              <p className="text-slate-400 text-sm mb-1">Status</p>
+            <div className="bg-card rounded-lg p-4 border border-border">
+              <p className="text-muted-foreground text-sm mb-1">Status</p>
               <p className="text-xl font-bold capitalize">{plan.status}</p>
             </div>
           </div>
@@ -126,8 +126,8 @@ export default function PlannerDetailPage() {
               key={session.id}
               className={`rounded-lg p-6 border transition ${
                 session.completed
-                  ? 'bg-green-900/20 border-green-700'
-                  : 'bg-slate-800/50 border-slate-700 hover:border-slate-600'
+                  ? 'bg-green-500/10 border-green-500/50'
+                  : 'bg-card border-border hover:border-primary'
               }`}
             >
               <div className="flex justify-between items-start mb-3">
@@ -136,26 +136,26 @@ export default function PlannerDetailPage() {
                     {session.completed && <CheckCircle2 className="w-5 h-5 text-green-500" />}
                     {new Date(session.date).toLocaleDateString()}
                   </h3>
-                  <p className="text-sm text-slate-400 mt-1">{session.dayOfWeek}</p>
+                  <p className="text-sm text-muted-foreground mt-1">{session.dayOfWeek}</p>
                 </div>
-                <div className="flex items-center gap-2 text-sm text-slate-400">
+                <div className="flex items-center gap-2 text-sm text-muted-foreground">
                   <Clock className="w-4 h-4" />
                   {session.startTime} - {session.endTime}
                 </div>
               </div>
 
-              <p className="text-sm text-slate-300 mb-3">Topics: {session.topics.join(', ')}</p>
+              <p className="text-sm text-foreground mb-3">Topics: {session.topics.join(', ')}</p>
 
               {!session.completed && (
                 <Button
                   size="sm"
-                  className="bg-blue-600 hover:bg-blue-700"
+                  className="bg-blue-600 hover:bg-blue-700 text-white"
                   onClick={() => handleCompleteSession(session.id)}
                 >
                   Mark as Complete
                 </Button>
               )}
-              {session.completed && <p className="text-xs text-green-400">Completed on {new Date(session.completedAt).toLocaleDateString()}</p>}
+              {session.completed && <p className="text-xs text-green-600 dark:text-green-400">Completed on {new Date(session.completedAt).toLocaleDateString()}</p>}
             </div>
           ))}
         </div>

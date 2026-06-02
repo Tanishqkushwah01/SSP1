@@ -60,13 +60,16 @@ export const calculateLeitnerBox = (repetitions, quality) => {
 /**
  * Generate study plan sessions using smart scheduling
  */
-export const generateStudySession = (topic, dailyHours, estimatedTotalHours) => {
+export const generateStudySession = (topicsArray, dailyHours, estimatedTotalHours) => {
   const sessionDuration = 60; // minutes per session
   const sessionsPerDay = Math.ceil((dailyHours * 60) / sessionDuration);
-  const daysNeeded = Math.ceil(estimatedTotalHours / dailyHours);
+  const daysNeeded = Math.ceil(estimatedTotalHours / Math.max(1, dailyHours));
 
   const sessions = [];
   const startDate = new Date();
+  
+  // Ensure we have at least one topic
+  const safeTopics = Array.isArray(topicsArray) && topicsArray.length > 0 ? topicsArray : ['General Study'];
 
   for (let day = 0; day < daysNeeded; day++) {
     const sessionDate = new Date(startDate);
@@ -81,14 +84,18 @@ export const generateStudySession = (topic, dailyHours, estimatedTotalHours) => 
       const startTime = `${String(startHour).padStart(2, '0')}:00`;
       const endTime = `${String(startHour + 1).padStart(2, '0')}:00`;
 
+      // Distribute topics sequentially across all sessions
+      const globalSessionIndex = day * sessionsPerDay + session;
+      const assignedTopic = safeTopics[globalSessionIndex % safeTopics.length];
+
       sessions.push({
-        id: `${topic}_${day}_${session}`,
+        id: `session_${globalSessionIndex}_${Date.now()}`,
         date: sessionDate,
         dayOfWeek,
         startTime,
         endTime,
         duration: sessionDuration,
-        topics: [topic],
+        topics: [assignedTopic],
         completed: false,
       });
     }
